@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>SkyDesk AI — Desktop Agent</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><div><b>SKYDESK</b><small>PERSONAL AI AGENT</small></div></div>
+    <button class="new-chat" id="newChat">＋ <span>New task</span></button>
+    <div class="side-label">WORKSPACE</div>
+    <div class="side-item active">◈ <span>AI Agent</span></div>
+    <div class="side-item" id="openWorkspace">▣ <span>Workspace files</span></div>
+    <div class="side-label recent-label">CAPABILITIES</div>
+    <div class="capability"><i>⌘</i><span>Computer control</span><em>READY</em></div>
+    <div class="capability"><i>◎</i><span>Browser automation</span><em>READY</em></div>
+    <div class="capability"><i>⌁</i><span>Coding assistant</span><em>READY</em></div>
+    <div class="capability"><i>◷</i><span>System monitor</span><em>READY</em></div>
+    <div class="sidebar-bottom"><div class="online-dot"></div><span>Local agent running</span><button id="settingsBtn" title="Settings">⚙</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="crumb">WORKSPACE</span><span class="slash">/</span><b>AI Agent</b></div><div class="top-right"><span class="secure">◉ LOCAL SESSION</span><button class="settings-top" id="settingsTop">Settings</button></div></header>
+    <section class="content">
+      <div class="hero" id="hero"><div class="eyebrow"><span class="pulse"></span> YOUR PERSONAL COMPUTER OPERATOR</div><h1>What can I <span>get done</span><br>for you today?</h1><p>Give me a task. I’ll plan the steps, use your computer tools, and report back.</p>
+        <div class="suggestions"><button data-prompt="Open Notepad for me."><b>↗</b><span>Open an app<small>Launch Notepad, VS Code…</small></span></button><button data-prompt="Check my laptop performance and report CPU, RAM and disk usage."><b>◫</b><span>Check my system<small>CPU, memory and storage</small></span></button><button data-prompt="Create a simple Python calculator project in my workspace with a README and run instructions."><b>⌘</b><span>Build a project<small>Create files and code</small></span></button></div>
+      </div>
+      <div class="conversation" id="conversation"></div>
+      <div class="task-panel" id="taskPanel"><div class="task-head"><div><span class="live-dot"></span><b>Agent activity</b></div><span id="taskState">WORKING</span></div><div id="logs" class="logs"></div></div>
+      <div class="composer-wrap"><div class="composer"><textarea id="prompt" rows="1" placeholder="Tell SkyDesk what you want done… (e.g. create a Python project) "></textarea><button id="micBtn" class="mic" title="Voice input">🎙</button><button id="sendBtn" class="send">↑</button></div><div class="composer-foot"><span>SkyDesk can make mistakes. Review important actions.</span><span><kbd>ENTER</kbd> to run</span></div></div>
+    </section>
+  </main>
+  <aside class="rightbar"><div class="right-title">COMPUTER STATUS <button id="refreshStatus">↻</button></div><div class="device-card"><div class="device-icon">▣</div><div><b>My Windows PC</b><small id="osLabel">Checking system…</small></div><span class="status-dot"></span></div>
+    <div class="metric"><div><span>CPU usage</span><b id="cpuVal">--%</b></div><div class="track"><i id="cpuBar"></i></div></div>
+    <div class="metric"><div><span>Memory usage</span><b id="ramVal">--%</b></div><div class="track"><i id="ramBar"></i></div></div>
+    <div class="metric"><div><span>Disk usage</span><b id="diskVal">--%</b></div><div class="track"><i id="diskBar"></i></div></div>
+    <div class="right-divider"></div><div class="right-title">AGENT SAFETY</div><div class="safety"><span>✓</span><div><b>Workspace sandbox</b><small>File tools stay inside workspace</small></div></div><div class="safety"><span>✓</span><div><b>No destructive actions</b><small>File deletion is disabled</small></div></div><div class="safety"><span>✓</span><div><b>Local control</b><small>Runs on this computer</small></div></div>
+    <div class="workspace-path"><small>WORKSPACE DIRECTORY</small><code id="workspacePath">./workspace</code></div>
+  </aside>
+</div>
+<div class="modal-backdrop" id="settingsModal"><div class="modal"><button class="close" id="closeModal">×</button><div class="modal-icon">✦</div><h2>Connect your AI brain</h2><p>Enter a Groq API key. It is kept in memory for this running session.</p><label>GROQ API KEY</label><input id="apiKey" type="password" placeholder="gsk_…" autocomplete="off"><label>MODEL</label><select id="model"><option value="openai/gpt-oss-120b" selected>OpenAI GPT-OSS 120B (recommended)</option><option value="openai/gpt-oss-20b">OpenAI GPT-OSS 20B (faster)</option></select><button class="save-btn" id="saveSettings">Save connection</button><small class="help">Create a key at console.groq.com/keys. Never share your API key.</small></div></div>
+<script src="/static/app.js"></script>
+</body></html>

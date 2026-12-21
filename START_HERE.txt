@@ -1,0 +1,25 @@
+SKYDESK AI - QUICK START (Windows PowerShell)
+
+1. Extract the ZIP.
+2. Open PowerShell in the SkyDeskAI folder.
+3. Run these commands:
+
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+Copy-Item .env.example .env
+notepad .env
+
+4. In .env, paste your Groq API key after GROQ_API_KEY=
+5. Save and close Notepad.
+6. Run:
+
+python main.py
+
+7. Open this address in Chrome:
+http://127.0.0.1:5055
+
+To stop: press CTRL+C in PowerShell.
+
+Note: This is a safe, functional starter agent, not a full Skydive clone yet.
